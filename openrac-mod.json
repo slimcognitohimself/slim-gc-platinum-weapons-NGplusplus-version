@@ -4,13 +4,7 @@
   "name": "Platinum Weapons",
   "version": "0.8.2",
   "author": "Slim Cognito",
-  "description": "Platinum RaC 2 Weapons
-Vendor included with thanks to Glawks
-16 weapons can be made Platinum with unique effects, compatible with NG plus plus
-Platinum Weapons Vendor on Todano
-Platinum Bolt weapon mods now cost Raritanium
-Raritanium x3 when mining on Tabora and Grelbin
-Tankier Mining Vehicle",
+  "description": "Platinum RaC 2 Weapons, vendor included with thanks to Glawks, 16 weapons can be made Platinum with unique effects, compatible with NG plus plus, Platinum Weapons Vendor on Todano, Platinum Bolt weapon mods now cost Raritanium, Raritanium x3 when mining on Tabora and Grelbin, tankier Mining Vehicle.",
   "license": "MIT",
   "type": "native",
   "api": "1.16",
