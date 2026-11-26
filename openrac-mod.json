@@ -1,0 +1,282 @@
+{
+  "format": 2,
+  "id": "rac2-platinum-weapons",
+  "name": "Platinum Weapons",
+  "version": "0.8.2",
+  "author": "Slim Cognito",
+  "description": "Platinum versions of 16 weapons, bought at the Platinum Weapons Vendor on Todano (Triangle in the room with the Platinum Bolt near the Armor Magnetizer trader) for 75,000 bolts and 2 Platinum Bolts, or 100,000 and 3 for the Mini-Nuke, Megaturret Glove, Kilonoid, Tesla Barrier, Plasma Storm, Heavy Bouncer, Tetrabomb Gun and Meteor Gun. The vendor also sells ammo for your Platinum weapons. Each is drawn in platinum, named \"Platinum\" in front of NG++'s tier, and has an effect of its own. Slim Cognito's weapon mods cost Raritanium instead of Platinum Bolts, Raritanium mined on Tabora and Grelbin counts three times, and the mining ship is slower and much tougher. With NG++, put Platinum Weapons below NG++ in the Mods tab.",
+  "license": "MIT",
+  "type": "native",
+  "api": "1.16",
+  "games": {
+    "rac2": [
+      "ntsc",
+      "ntsc2",
+      "pal"
+    ]
+  },
+  "plugin": {
+    "windows-x86_64": "lib/windows-x86_64/platinum_weapons.dll"
+  },
+  "hooks": [
+    "rac2.vendor.build_list",
+    "rac2.vendor.price",
+    "rac2.item.upgrade",
+    "rac2.text.by_id",
+    "rac2.item.colors",
+    "rac2.vendor.draw_list",
+    "rac2.item.version_color",
+    "rac2.combat.get_hit",
+    "rac2.combat.post_hit",
+    "rac2.moby.record_death",
+    "rac2.level.load"
+  ],
+  "multiplayer": "solo",
+  "settings": [
+    {
+      "key": "slim_refund",
+      "name": "Platinum Bolt Slim Refund",
+      "type": "bool",
+      "default": false,
+      "description": "As a save is loaded, the Platinum Bolts it spent on Slim Cognito's weapon mods (Acid, Lock-On...) are given back, to buy Platinum weapons with. The mods stay."
+    },
+    {
+      "key": "raritanium_x3",
+      "name": "Raritanium x3 on Tabora and Grelbin",
+      "type": "bool",
+      "default": true,
+      "description": "Each raritanium the Mining Vehicle mines on Tabora and Grelbin counts three times."
+    },
+    {
+      "key": "mining_vehicle",
+      "name": "Tanky Raritanium Mining Ship",
+      "type": "bool",
+      "default": true,
+      "description": "The Mining Vehicle's top speed is 30% lower and it has four times the health and takes 5% of each hit: about 21 of challenge mode's strongest hits."
+    },
+    {
+      "key": "lancer_effects_off",
+      "name": "Platinum Heavy Lancer: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Heavy Lancer: turns its Platinum effect off (it stays Platinum). Effect: Its first hit on an enemy, and every fifth hit after, pushes it back 2 units."
+    },
+    {
+      "key": "lancer_visuals_off",
+      "name": "Platinum Heavy Lancer: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Heavy Lancer: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "nuke_effects_off",
+      "name": "Platinum Mini-Nuke: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Mini-Nuke: turns its Platinum effect off (it stays Platinum). Effect: An invisible 40-unit area where it goes off: each second for 4 s, enemies in it take 5% of its damage."
+    },
+    {
+      "key": "nuke_visuals_off",
+      "name": "Platinum Mini-Nuke: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Mini-Nuke: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "multistar_effects_off",
+      "name": "Platinum Multi-Star: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Multi-Star: turns its Platinum effect off (it stays Platinum). Effect: Ratchet keeps moving while he throws it, the way he throws the Miniturret Glove, and it throws 50% faster."
+    },
+    {
+      "key": "multistar_visuals_off",
+      "name": "Platinum Multi-Star: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Multi-Star: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "hk22_effects_off",
+      "name": "Platinum HK22 Gun: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum HK22 Gun: turns its Platinum effect off (it stays Platinum). Effect: With 3 or more enemies within 35 units and in sight, each missile takes the nearest one no other missile has, a split second after the one before."
+    },
+    {
+      "key": "hk22_visuals_off",
+      "name": "Platinum HK22 Gun: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum HK22 Gun: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "vaporizer_effects_off",
+      "name": "Platinum Vaporizer: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Vaporizer: turns its Platinum effect off (it stays Platinum). Effect: Its bolts fly 3x as far; each hit deals 50% more of its own damage, added before NG++'s tier."
+    },
+    {
+      "key": "vaporizer_visuals_off",
+      "name": "Platinum Vaporizer: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Vaporizer: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "megaturret_effects_off",
+      "name": "Platinum Megaturret Glove: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Megaturret Glove: turns its Platinum effect off (it stays Platinum). Effect: Its turrets fire twice as often, their missiles at 3x top speed from the start; a turret that kills gets its full life and rounds back."
+    },
+    {
+      "key": "megaturret_visuals_off",
+      "name": "Platinum Megaturret Glove: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Megaturret Glove: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "blitz_effects_off",
+      "name": "Platinum Blitz Cannon: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Blitz Cannon: turns its Platinum effect off (it stays Platinum). Effect: Every shot stuns; each kill makes it fire 20% faster for 20 s, stacking up to 4x its fire rate (swapping weapons restarts every boost's 20 s), and has a 5% chance to give 2 ammo back; near a boss, a hit of at least half its full damage gives a boost too (no ammo)."
+    },
+    {
+      "key": "blitz_visuals_off",
+      "name": "Platinum Blitz Cannon: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Blitz Cannon: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "kilonoid_effects_off",
+      "name": "Platinum Kilonoid: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Kilonoid: turns its Platinum effect off (it stays Platinum). Effect: +2% damage and +2% fire rate per Kilonoid hit on the same enemy (up to +100%), counted per enemy; the damage is added to NG++'s tier bonus."
+    },
+    {
+      "key": "kilonoid_visuals_off",
+      "name": "Platinum Kilonoid: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Kilonoid: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "meteor_effects_off",
+      "name": "Platinum Meteor Gun: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Meteor Gun: turns its Platinum effect off (it stays Platinum). Effect: Without a lock-on, shots fly 4x as fast, straight where Ratchet faces (or at the reticle, in first person) and with less drop; lock-on shots are the game's; each meteor lasts at most 8 s. With NG++'s Ice Gun (the Lava Gun's tiers setting) a Platinum Ice Gun keeps the look and name only, no effect."
+    },
+    {
+      "key": "meteor_visuals_off",
+      "name": "Platinum Meteor Gun: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Meteor Gun: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "bouncer_effects_off",
+      "name": "Platinum Heavy Bouncer: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Heavy Bouncer: turns its Platinum effect off (it stays Platinum). Effect: Child bombs go off only on an enemy within about a unit; one that runs out stops a moment, rises 4 units, then flies fast at the nearest enemy within 45 units and blows up on it, or 5 s after its time ran out."
+    },
+    {
+      "key": "bouncer_visuals_off",
+      "name": "Platinum Heavy Bouncer: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Heavy Bouncer: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "megarocket_effects_off",
+      "name": "Platinum Megarocket Cannon: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Megarocket Cannon: turns its Platinum effect off (it stays Platinum). Effect: Every rocket's explosion reaches 10 units at its full damage (Minirocket Tube rockets untouched)."
+    },
+    {
+      "key": "megarocket_visuals_off",
+      "name": "Platinum Megarocket Cannon: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Megarocket Cannon: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "plasma_effects_off",
+      "name": "Platinum Plasma Storm: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Plasma Storm: turns its Platinum effect off (it stays Platinum). Effect: As its orb's flight ends, one more arc at every enemy within 15 units, even ones it has arced at already."
+    },
+    {
+      "key": "plasma_visuals_off",
+      "name": "Platinum Plasma Storm: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Plasma Storm: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "tetrabomb_effects_off",
+      "name": "Platinum Tetrabomb Gun: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Tetrabomb Gun: turns its Platinum effect off (it stays Platinum). Effect: Mines fly twice as fast."
+    },
+    {
+      "key": "tetrabomb_visuals_off",
+      "name": "Platinum Tetrabomb Gun: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Tetrabomb Gun: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "tankbot_effects_off",
+      "name": "Platinum Tankbot Glove: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Tankbot Glove: turns its Platinum effect off (it stays Platinum). Effect: Touching an enemy doesn't end it, and it runs twice as long (its timer counts down from 1:00:00)."
+    },
+    {
+      "key": "tankbot_visuals_off",
+      "name": "Platinum Tankbot Glove: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Tankbot Glove: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "sheepinator_effects_off",
+      "name": "Platinum Black Sheepinator: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Black Sheepinator: turns its Platinum effect off (it stays Platinum). Effect: Its beam reaches 50% farther (targets and its look); an enemy hurt by a Dark Sheep's explosion takes 30% more damage from everything else for 15 s."
+    },
+    {
+      "key": "sheepinator_visuals_off",
+      "name": "Platinum Black Sheepinator: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Black Sheepinator: turns off its platinum look, and that of everything it fires (it stays Platinum)."
+    },
+    {
+      "key": "tesla_effects_off",
+      "name": "Platinum Tesla Barrier: Toggle Platinum Effects Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Tesla Barrier: turns its Platinum effect off (it stays Platinum). Effect: The damage it takes and its tendrils deal while up is added up; when it goes, every enemy within 25 units is hit for 30% of that and gets one of its tendrils."
+    },
+    {
+      "key": "tesla_visuals_off",
+      "name": "Platinum Tesla Barrier: Toggle Platinum Visuals Off",
+      "type": "bool",
+      "default": false,
+      "description": "Only with a Platinum Tesla Barrier: turns off its purple look, and that of its shield and tendrils (it stays Platinum)."
+    }
+  ]
+}
