@@ -4,7 +4,13 @@
   "name": "Platinum Weapons",
   "version": "0.8.2",
   "author": "Slim Cognito",
-  "description": "Platinum versions of 16 weapons, bought at the Platinum Weapons Vendor on Todano (Triangle in the room with the Platinum Bolt near the Armor Magnetizer trader) for 75,000 bolts and 2 Platinum Bolts, or 100,000 and 3 for the Mini-Nuke, Megaturret Glove, Kilonoid, Tesla Barrier, Plasma Storm, Heavy Bouncer, Tetrabomb Gun and Meteor Gun. The vendor also sells ammo for your Platinum weapons. Each is drawn in platinum, named \"Platinum\" in front of NG++'s tier, and has an effect of its own. Slim Cognito's weapon mods cost Raritanium instead of Platinum Bolts, Raritanium mined on Tabora and Grelbin counts three times, and the mining ship is slower and much tougher. With NG++, put Platinum Weapons below NG++ in the Mods tab.",
+  "description": "Platinum RaC 2 Weapons!
+Vendor included with thanks to Glawks!
+    • 16 weapons can be made Platinum with unique effects, compatible with NG++!
+    • Platinum Weapons Vendor on Todano!
+    • Platinum Bolt weapon mods now cost Raritanium!
+    • Raritanium x3 when mining on Tabora and Grelbin!
+    • Tankier Mining Vehicle!",
   "license": "MIT",
   "type": "native",
   "api": "1.16",
